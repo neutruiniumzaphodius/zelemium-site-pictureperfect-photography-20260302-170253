@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PicturePerfect Photography</title>
+  <meta name="description" content="Premium photography services for weddings, portraits, events, and more in NYC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --color-primary: #29ABE2;
+      --color-secondary: #FFFFFF;
+      --color-accent: #333333;
+      --color-bg: #F5F5F5;
+      --color-text: #333333;
+      --space-0: 0px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.15);
+      --shadow-lg: 0 10px 20px rgba(0,0,0,0.2);
+      --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--color-text);
+      background: var(--color-secondary);
+      line-height: 1.4;
+    }
+    h1,h2,h3,h4 {
+      font-family: 'Playfair Display', serif;
+      line-height:1.2;
+      margin-bottom: var(--space-3);
+    }
+    h1{font-size: clamp(2.5rem,5vw + 1rem,4rem);}
+    h2{font-size: clamp(2rem,4vw + .5rem,3rem);}
+    h3{font-size: clamp(1.75rem,3vw + .5rem,2.5rem);}
+    h4{font-size: clamp(1.5rem,2.5vw + .5rem,2rem);}
+    p, li {font-size: clamp(1rem,2vw + .25rem,1.125rem);}
+    a {color: var(--color-primary); text-decoration:none;}
+    a:hover, a:focus-visible {text-decoration:underline;}
+    button, .btn {font-family:inherit;}
+    .container {
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 var(--space-4);
+    }
+    .skip-link {
+      position:absolute;
+      top:-40px;
+      left:0;
+      background:#fff;
+      color:#000;
+      padding:var(--space-2) var(--space-4);
+      z-index:100;
+      transition:var(--transition);
+    }
+    .skip-link:focus-visible {top:0;}
+    header {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      background:#fff;
+      box-shadow:var(--shadow-sm);
+      z-index:1000;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:var(--space-2) var(--space-4);
+    }
+    .logo {font-family:'Playfair Display',serif;font-weight:700;color:var(--color-primary);font-size:1.5rem;}
+    nav ul {list-style:none;display:flex;gap:var(--space-5);}
+    nav a {font-weight:500; color:var(--color-text);}
+    .nav-toggle {background:none;border:none;display:none;cursor:pointer;}
+    /* Mobile nav */
+    #mobile-nav {
+      position:fixed;
+      top:0;
+      left:-100%;
+      width:75%;
+      height:100%;
+      background:#fff;
+      box-shadow:var(--shadow-md);
+      padding-top: var(--space-6);
+      transition: left 0.3s ease;
+      z-index:999;
+    }
+    #mobile-nav.open {left:0;}
+    #mobile-nav ul {flex-direction:column;padding-left:var(--space-5);}
+    #mobile-nav a {padding:var(--space-3) 0;display:block;}
+    /* Hero */
+    #hero {
+      min-height:calc(100vh - 64px);
+      background:url('https://picsum.photos/1920/1080?random=1') center/cover no-repeat;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+    }
+    #hero::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+    }
+    #hero .content {
+      position:relative;
+      max-width:800px;
+      padding:var(--space-8);
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:var(--space-3) var(--space-5);
+      font-weight:600;
+      border:none;
+      border-radius:var(--radius-md);
+      cursor:pointer;
+      transition:var(--transition);
+    }
+    .btn-primary {
+      background:var(--color-primary);
+      color:#fff;
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {background:#1e8bb8;}
+    .btn-secondary {
+      background:#fff;
+      color:var(--color-primary);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {background:#1e8bb8;}
+    .btn-full {width:100%; min-height:44px;}
+    .btn-primary:focus-visible, .btn-secondary:focus-visible {outline: var(--color-primary) solid 2px; outline-offset:2px;}
+    .btn-secondary {
+      background:#fff;
+      color:var(--color-primary);
+    }
+    .btn-secondary:hover {background:#e6e6e6;}
+    /* Portfolio */
+    .section {opacity:0;transform:translateY(20px);transition:var(--transition);}
+    .section.in-view {opacity:1;transform:none;}
+    #portfolio .filters {display:flex;gap:var(--space-3);margin-bottom:var(--space-5);}
+    .filter-btn {background:none;border:none;padding:var(--space-2) var(--space-4);cursor:pointer;font-weight:500;}
+    .filter-btn.active {color:var(--color-primary);}
+    .grid {display:grid;gap:var(--space-4);}
+    .grid-item {display:none;}
+    .grid-item.show {display:block;}
+    .portfolio-img {width:100%;height:auto;border-radius:var(--radius-sm);cursor:pointer;}
+    /* Modal */
+    .modal {
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.8);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:10000;
+    }
+    .modal img {max-width:90vw;max-height:90vh;border-radius:var(--radius-lg);}
+    .modal .close-btn {
+      position:absolute;
+      top:var(--space-4);
+      right:var(--space-4);
+      background:none;
+      border:none;
+      color:#fff;
+      font-size:1.5rem;
+      cursor:pointer;
+    }
+    /* Cards */
+    .card {
+      background:#fff;
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-md);
+      overflow:hidden;
+      transition:var(--transition);
+    }
+    .card:hover, .card:focus-visible {transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+    .card.in-view {opacity:1;transform:none;}
+    .card-content {padding:var(--space-4);}
+    .service-price {font-weight:600;color:var(--color-primary);margin-top:var(--space-2);}
+    /* About */
+    #about .about-inner {display:flex;flex-direction:column;gap:var(--space-5);align-items:center;}
+    #about img {border-radius:var(--radius-lg);width:100%;height:auto;}
+    /* Testimonials */
+    #testimonials .testimonials-wrapper {
+      position:relative;
+    }
+    #testimonials .testimonials {
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      gap:var(--space-4);
+      padding-bottom: var(--space-5);
+    }
+    #testimonials .testimonial-card {
+      min-width:calc(100% - var(--space-5));
+      scroll-snap-align:start;
+      background:#fff;
+      border-radius:var(--radius-lg);
+      padding:var(--space-4);
+      box-shadow:var(--shadow-md);
+    }
+    #testimonials .nav-arrow {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:none;
+      border:none;
+      cursor:pointer;
+      padding:var(--space-2);
+      color:#fff;
+    }
+    #testimonials .prev {left:var(--space-2);}
+    #testimonials .next {right:var(--space-2);}
+    /* Contact */
+    #contact .contact-details li {display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3);}
+    #contact .contact-details a {color:var(--color-primary);}
+    form {display:flex;flex-direction:column;gap:var(--space-3);}
+    label {margin-bottom:var(--space-1);}
+    input, textarea {
+      padding:var(--space-2);
+      border:1px solid #ccc;
+      border-radius:var(--radius-sm);
+      width:100%;
+    }
+    input:focus-visible, textarea:focus-visible {outline: var(--color-primary) solid 2px; outline-offset:2px;}
+    .error {color:#E53935;font-size:0.875rem;margin-top:var(--space-1);}
+    .toast {
+      position:fixed;
+      bottom:var(--space-6);
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--color-primary);
+      color:#fff;
+      padding:var(--space-3) var(--space-5);
+      border-radius:var(--radius-md);
+      opacity:0;
+      transition:opacity 0.3s ease;
+    }
+    .toast.show {opacity:1;}
+    footer {
+      background:var(--color-accent);
+      color:#fff;
+      padding:var(--space-6) 0;
+    }
+    .footer-inner {display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-5);}
+    .footer-link {color:#fff; margin-right:var(--space-4);}
+    .footer-link:hover {color:var(--color-primary);}
+    .social-icons a {margin-right:var(--space-3);}
+    .social-icons i {vertical-align:middle;}
+    @media (max-width:640px) {
+      nav ul {display:none;}
+      .nav-toggle {display:block;}
+      #mobile-nav {display:block;}
+      .btn {width:100%; min-height:44px;}
+    }
+    @media (min-width:641px) and (max-width:768px) {
+      .services-grid, .about-inner {grid-template-columns:repeat(2,1fr);}
+      #portfolio .grid {grid-template-columns:repeat(2,1fr);}
+    }
+    @media (min-width:769px) and (max-width:1024px) {
+      #portfolio .grid {grid-template-columns:repeat(3,1fr);}
+      .services-grid {grid-template-columns:repeat(3,1fr);}
+    }
+    @media (min-width:1025px) {
+      .container {padding:0 var(--space-7);}
+    }
+    /* Entrance animation */
+    .section {opacity:0;transform:translateY(20px);}
+    .section.in-view {opacity:1;transform:none;}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <a href="#" class="logo">PicturePerfect</a>
+    <nav aria-label="Main navigation">
+      <ul class="desktop-nav">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu" aria-controls="mobile-nav" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </header>
+
+  <nav id="mobile-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="section">
+      <div class="content">
+        <h1>Capture Your Story with Elegance</h1>
+        <p>Professional photography for weddings, portraits, events, and more.</p>
+        <div class="buttons" style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center;">
+          <a href="#services" class="btn btn-primary">Our Services</a>
+          <a href="#contact" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section" style="padding: var(--space-7) 0;">
+      <div class="container">
+        <h2>Portfolio</h2>
+        <div class="filters">
+          <button class="filter-btn btn btn-secondary active" data-filter="all">All</button>
+          <button class="filter-btn btn btn-secondary" data-filter="wedding">Weddings</button>
+          <button class="filter-btn btn btn-secondary" data-filter="portrait">Portraits</button>
+          <button class="filter-btn btn btn-secondary" data-filter="event">Events</button>
+        </div>
+        <div class="grid portfolio-grid">
+          <div class="grid-item show" data-category="wedding">
+            <img src="https://picsum.photos/600/400?random=2" alt="Elegant wedding ceremony" class="portfolio-img" loading="lazy">
+          </div>
+          <div class="grid-item show" data-category="portrait">
+            <img src="https://picsum.photos/600/400?random=3" alt="Studio portrait of a smiling woman" class="portfolio-img" loading="lazy">
+          </div>
+          <div class="grid-item show" data-category="event">
+            <img src="https://picsum.photos/600/400?random=4" alt="Corporate event networking" class="portfolio-img" loading="lazy">
+          </div>
+          <div class="grid-item show" data-category="wedding">
+            <img src="https://picsum.photos/600/400?random=5" alt="Romantic couple under lights" class="portfolio-img" loading="lazy">
+          </div>
+          <div class="grid-item show" data-category="portrait">
+            <img src="https://picsum.photos/600/400?random=6" alt="Family portrait in the park" class="portfolio-img" loading="lazy">
+          </div>
+          <div class="grid-item show" data-category="event">
+            <img src="https://picsum.photos/600/400?random=7" alt="Music festival crowd" class="portfolio-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section" style="padding: var(--space-7) 0; background: var(--color-bg);">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid" style="display:grid;gap:var(--space-5);grid-template-columns:repeat(1,1fr);">
+          <article class="card in-view" tabindex="0">
+            <div class="card-content">
+              <h3>Wedding Photography</h3>
+              <p>Capture the romance and joy of your special day with timeless images.</p>
+              <p class="service-price">Starting at $2,500</p>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="margin:var(--space-4);">Book a Wedding</a>
+          </article>
+          <article class="card in-view" tabindex="0">
+            <div class="card-content">
+              <h3>Portrait Sessions</h3>
+              <p>Personalized portrait sessions for individuals, families, and professionals.</p>
+              <p class="service-price">Starting at $300</p>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="margin:var(--space-4);">Book a Portrait</a>
+          </article>
+          <article class="card in-view" tabindex="0">
+            <div class="card-content">
+              <h3>Event Coverage</h3>
+              <p>Professional coverage for corporate events, parties, and special occasions.</p>
+              <p class="service-price">Starting at $800</p>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="margin:var(--space-4);">Book an Event</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section" style="padding: var(--space-7) 0;">
+      <div class="container about-inner" style="display:flex;flex-direction:column;gap:var(--space-6);align-items:center;">
+        <img src="https://picsum.photos/800/600?random=8" alt="PicturePerfect studio interior" class="about-img" loading="lazy" style="width:100%;max-width:800px;">
+        <div class="about-text">
+          <h2>About Us</h2>
+          <p>PicturePerfect Photography blends artistic vision with technical expertise to create unforgettable images. Based in New York City, we serve clients who value quality, creativity, and professionalism.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section" style="padding: var(--space-7) 0; background: var(--color-bg);">
+      <div class="container">
+        <h2>What Our Clients Say</h2>
+        <div class="testimonials-wrapper" style="position:relative;">
+          <button class="nav-arrow prev btn" aria-label="Previous testimonial" style="position:absolute;left:0;top:50%;transform:translateY(-50%);">
+            <i data-lucide="chevron-left" size="24"></i>
+          </button>
+          <div class="testimonials" style="display:flex;overflow-x:auto;gap:var(--space-5);scroll-snap-type:x mandatory;">
+            <article class="testimonial-card" style="min-width:calc(100% - var(--space-5));">
+              <p>“The team captured our wedding beautifully. Every photo tells a story!” – Emily & Mark</p>
+            </article>
+            <article class="testimonial-card">
+              <p>“Professional and creative. My portrait session exceeded expectations.” – Sarah L.</p>
+            </article>
+            <article class="testimonial-card">
+              <p>“Fantastic event coverage. The photos brought our corporate gala back to life.” – James K.</p>
+            </article>
+          </div>
+          <button class="nav-arrow next btn" aria-label="Next testimonial" style="position:absolute;right:0;top:50%;transform:translateY(-50%);">
+            <i data-lucide="chevron-right" size="24"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="padding: var(--space-7) 0;">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-6);">
+        <div class="contact-details">
+          <h2>Contact Us</h2>
+          <p>Fill out the form or reach us directly.</p>
+          <ul class="contact-details-list" style="list-style:none;">
+            <li style="display:flex;align-items:center;margin-bottom:var(--space-3);">
+              <i data-lucide="mail" size="20"></i>
+              <a href="mailto:info@pictureperfect.com" style="margin-left:var(--space-2);">info@pictureperfect.com</a>
+            </li>
+            <li style="display:flex;align-items:center;margin-bottom:var(--space-3);">
+              <i data-lucide="phone" size="20"></i>
+              <a href="tel:+1234567890" style="margin-left:var(--space-2);">+1 (234) 567‑890</a>
+            </li>
+            <li style="display:flex;align-items:center;">
+              <i data-lucide="map-pin" size="20"></i>
+              <span style="margin-left:var(--space-2);">123 Madison Ave, New York, NY 10010</span>
+            </li>
+          </ul>
+        </div>
+        <form id="contact-form" action="https://docs.google.com/forms/d/e/FAKE_ID/formResponse" method="POST" target="_blank" novalidate aria-live="polite">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="entry.123456" required aria-required="true">
+          <span class="error" aria-live="polite"></span>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="entry.654321" required aria-required="true">
+          <span class="error" aria-live="polite"></span>
+
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="entry.112233">
+          <span class="error" aria-live="polite"></span>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="entry.445566" rows="4" required aria-required="true"></textarea>
+          <span class="error" aria-live="polite"></span>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-5);padding: var(--space-6) 0;">
+        <div class="footer-brand">
+          <h3 class="logo" style="color:var(--color-primary);">PicturePerfect</h3>
+          <p style="color:#fff;">© 2024 PicturePerfect Photography. All rights reserved.</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#hero" class="footer-link">Home</a>
+          <a href="#portfolio" class="footer-link">Portfolio</a>
+          <a href="#services" class="footer-link">Services</a>
+          <a href="#about" class="footer-link">About</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </nav>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      // Initialize icons
+      lucide.createIcons();
+
+      // Mobile navigation toggle
+      const navToggle = document.getElementById('nav-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      navToggle.addEventListener('click', function() {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !expanded);
+        mobileNav.style.display = expanded ? 'none' : 'block';
+      });
+
+      // Section observer for entrance animations
+      const sections = document.querySelectorAll('.section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      }, {threshold: 0.1});
+      sections.forEach(section => observer.observe(section));
+
+      // Portfolio filter
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const gridItems = document.querySelectorAll('.grid-item');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn.active').forEach(activeBtn => activeBtn.classList.remove('active'));
+          btn.classList.add('active');
+          gridItems.forEach(item => {
+            if(filter === 'all' || item.dataset.category === filter) {
+              item.classList.add('show');
+            } else {
+              item.classList.remove('show');
+            }
+          });
+        });
+      });
+
+      // Portfolio modal
+      const modalTemplate = document.createElement('div');
+      modalTemplate.className = 'modal';
+      modalTemplate.innerHTML = `<button class="close-btn btn">&times;</button><img src="" alt="Enlarged view">`;
+      document.body.appendChild(modalTemplate);
+      const modal = document.querySelector('.modal');
+      const modalImg = modal.querySelector('img');
+      const closeBtn = modal.querySelector('.close-btn');
+
+      document.querySelectorAll('.portfolio-img').forEach(img => {
+        img.addEventListener('click', () => {
+          modalImg.src = img.src;
+          modalImg.alt = img.alt;
+          modal.style.display = 'flex';
+        });
+      });
+      closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+      modal.addEventListener('click', (e) => {
+        if(e.target === modal) modal.style.display = 'none';
+      });
+
+      // Testimonials navigation
+      const testimonials = document.querySelector('#testimonials .testimonials');
+      document.querySelector('#testimonials .prev').addEventListener('click', () => {
+        testimonials.scrollBy({left: -testimonials.clientWidth, behavior: 'smooth'});
+      });
+      document.querySelector('#testimonials .next').addEventListener('click', () => {
+        testimonials.scrollBy({left: testimonials.clientWidth, behavior: 'smooth'});
+      });
+
+      // Contact form validation
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', function(e){
+        let valid = true;
+        const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const message = document.getElementById('message');
+
+        // Clear previous errors
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+        if (!name.value.trim()) {
+          valid = false;
+          name.nextElementSibling.textContent = 'Please enter your name.';
+        }
+        if (!email.value.trim() || !emailPattern.test(email.value)) {
+          valid = false;
+          email.nextElementSibling.textContent = 'Please enter a valid email address.';
+        }
+        if (phone.value && !/^[0-9\\-\\+\\s]+$/.test(phone.value)) {
+          valid = false;
+          phone.nextElementSibling.textContent = 'Please enter a valid phone number.';
+        }
+        if (!message.value.trim()) {
+          valid = false;
+          message.nextElementSibling.textContent = 'Please enter a message.';
+        }
+        if (!valid) e.preventDefault();
+      });
+
+      // Toast message placeholder (example trigger)
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = 'Your message has been sent!';
+      document.body.appendChild(toast);
+      // Example: show toast after 5 seconds
+      setTimeout(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      }, 5000);
+    })();
+  </script>
+</body>
+</html>
